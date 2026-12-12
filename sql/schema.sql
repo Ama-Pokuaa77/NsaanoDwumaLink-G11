@@ -40,3 +40,11 @@ CREATE TABLE worker_profiles (
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     FOREIGN KEY (neighborhood_id) REFERENCES neighborhoods (id) ON DELETE SET NULL
 ) ENGINE = InnoDB;
+
+CREATE TABLE worker_trades (
+    worker_id BIGINT UNSIGNED NOT NULL,
+    category_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (worker_id, category_id),
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES trade_categories (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
