@@ -172,3 +172,15 @@ CREATE TABLE messages (
     FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE,
     INDEX idx_message_conversation (conversation_id, created_at)
 ) ENGINE = InnoDB;
+
+CREATE TABLE notifications (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    body VARCHAR(500) NOT NULL,
+    link_url VARCHAR(255),
+    is_read TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    INDEX idx_notification_user (user_id, is_read, created_at)
+) ENGINE = InnoDB;
