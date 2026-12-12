@@ -60,3 +60,12 @@ CREATE TABLE services (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
+
+CREATE TABLE worker_photos (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    image_path VARCHAR(255) NOT NULL,
+    caption VARCHAR(180),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
