@@ -22,3 +22,21 @@ CREATE TABLE trade_categories (
     slug VARCHAR(110) NOT NULL UNIQUE,
     description VARCHAR(255)
 ) ENGINE = InnoDB;
+
+CREATE TABLE worker_profiles (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT UNSIGNED NOT NULL UNIQUE,
+    neighborhood_id INT UNSIGNED NULL,
+    bio TEXT,
+    years_experience TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    verification_status ENUM(
+        'pending',
+        'verified',
+        'rejected'
+    ) NOT NULL DEFAULT 'pending',
+    business_name VARCHAR(150),
+    service_area VARCHAR(180),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (neighborhood_id) REFERENCES neighborhoods (id) ON DELETE SET NULL
+) ENGINE = InnoDB;
