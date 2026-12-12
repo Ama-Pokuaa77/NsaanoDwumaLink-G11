@@ -1,3 +1,25 @@
+SET NAMES utf8mb4;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS notifications,
+messages,
+conversations,
+favorites,
+reviews,
+booking_status_history,
+bookings,
+availability,
+worker_photos,
+services,
+worker_trades,
+worker_profiles,
+trade_categories,
+neighborhoods,
+users;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 CREATE TABLE users (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(120) NOT NULL,
