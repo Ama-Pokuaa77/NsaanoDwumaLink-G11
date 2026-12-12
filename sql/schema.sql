@@ -48,3 +48,15 @@ CREATE TABLE worker_trades (
     FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE,
     FOREIGN KEY (category_id) REFERENCES trade_categories (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
+
+CREATE TABLE services (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    description TEXT,
+    price_from DECIMAL(10, 2),
+    price_type ENUM('fixed', 'hourly', 'quote') NOT NULL DEFAULT 'quote',
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
