@@ -69,3 +69,19 @@ CREATE TABLE worker_photos (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
+
+CREATE TABLE availability (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    weekday TINYINT UNSIGNED NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    is_available TINYINT(1) NOT NULL DEFAULT 1,
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE,
+    UNIQUE KEY uq_worker_day_time (
+        worker_id,
+        weekday,
+        start_time,
+        end_time
+    )
+) ENGINE = InnoDB;
