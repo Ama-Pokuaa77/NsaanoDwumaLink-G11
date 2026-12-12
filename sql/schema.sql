@@ -141,3 +141,12 @@ CREATE TABLE reviews (
     FOREIGN KEY (worker_id) REFERENCES worker_profiles (id),
     CHECK (rating BETWEEN 1 AND 5)
 ) ENGINE = InnoDB;
+
+CREATE TABLE favorites (
+    customer_id BIGINT UNSIGNED NOT NULL,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (customer_id, worker_id),
+    FOREIGN KEY (customer_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
