@@ -115,3 +115,29 @@ CREATE TABLE bookings (
         status
     )
 ) ENGINE = InnoDB;
+
+CREATE TABLE booking_status_history (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    booking_id BIGINT UNSIGNED NOT NULL,
+    changed_by BIGINT UNSIGNED NOT NULL,
+    old_status VARCHAR(20),
+    new_status VARCHAR(20) NOT NULL,
+    note VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings (id) ON DELETE CASCADE,
+    FOREIGN KEY (changed_by) REFERENCES users (id)
+) ENGINE = InnoDB;
+
+CREATE TABLE reviews (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    booking_id BIGINT UNSIGNED NOT NULL UNIQUE,
+    customer_id BIGINT UNSIGNED NOT NULL,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL,
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings (id) ON DELETE CASCADE,
+    FOREIGN KEY (customer_id) REFERENCES users (id),
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id),
+    CHECK (rating BETWEEN 1 AND 5)
+) ENGINE = InnoDB;
