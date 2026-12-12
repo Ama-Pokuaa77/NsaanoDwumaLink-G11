@@ -184,3 +184,55 @@ CREATE TABLE notifications (
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     INDEX idx_notification_user (user_id, is_read, created_at)
 ) ENGINE = InnoDB;
+
+INSERT INTO
+    neighborhoods (name, city)
+VALUES ('East Legon', 'Accra'),
+    ('Madina', 'Accra'),
+    ('Osu', 'Accra'),
+    ('Dansoman', 'Accra'),
+    ('Adenta', 'Accra'),
+    ('Tema', 'Tema');
+
+INSERT INTO
+    trade_categories (name, slug, description)
+VALUES (
+        'Plumbing',
+        'plumbing',
+        'Water systems, pipes and fittings'
+    ),
+    (
+        'Electrical',
+        'electrical',
+        'Electrical installation and repairs'
+    ),
+    (
+        'Carpentry',
+        'carpentry',
+        'Woodwork, furniture and fittings'
+    ),
+    (
+        'Painting',
+        'painting',
+        'Interior and exterior painting'
+    ),
+    (
+        'Masonry',
+        'masonry',
+        'Blockwork, tiling and construction'
+    ),
+    (
+        'Cleaning',
+        'cleaning',
+        'Home and office cleaning'
+    ),
+    (
+        'Appliance Repair',
+        'appliance-repair',
+        'Repairs for household appliances'
+    ),
+    (
+        'Hair & Beauty',
+        'hair-beauty',
+        'Personal care and beauty services'
+    );
