@@ -150,3 +150,25 @@ CREATE TABLE favorites (
     FOREIGN KEY (customer_id) REFERENCES users (id) ON DELETE CASCADE,
     FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
+
+CREATE TABLE conversations (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT UNSIGNED NOT NULL,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_conversation (customer_id, worker_id),
+    FOREIGN KEY (customer_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id) ON DELETE CASCADE
+) ENGINE = InnoDB;
+
+CREATE TABLE messages (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    sender_id BIGINT UNSIGNED NOT NULL,
+    body TEXT NOT NULL,
+    is_read TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (conversation_id) REFERENCES conversations (id) ON DELETE CASCADE,
+    FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE,
+    INDEX idx_message_conversation (conversation_id, created_at)
+) ENGINE = InnoDB;
