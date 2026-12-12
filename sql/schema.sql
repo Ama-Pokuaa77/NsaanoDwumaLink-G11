@@ -15,3 +15,10 @@ CREATE TABLE neighborhoods (
     name VARCHAR(100) NOT NULL UNIQUE,
     city VARCHAR(100) NOT NULL DEFAULT 'Accra'
 ) ENGINE = InnoDB;
+
+CREATE TABLE trade_categories (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    slug VARCHAR(110) NOT NULL UNIQUE,
+    description VARCHAR(255)
+) ENGINE = InnoDB;
