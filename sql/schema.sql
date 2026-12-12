@@ -85,3 +85,33 @@ CREATE TABLE availability (
         end_time
     )
 ) ENGINE = InnoDB;
+
+CREATE TABLE bookings (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT UNSIGNED NOT NULL,
+    worker_id BIGINT UNSIGNED NOT NULL,
+    service_id BIGINT UNSIGNED NULL,
+    scheduled_at DATETIME NOT NULL,
+    estimated_duration_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 60,
+    location VARCHAR(255) NOT NULL,
+    customer_note TEXT,
+    status ENUM(
+        'pending',
+        'accepted',
+        'rejected',
+        'cancelled',
+        'completed'
+    ) NOT NULL DEFAULT 'pending',
+    quoted_price DECIMAL(10, 2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES users (id),
+    FOREIGN KEY (worker_id) REFERENCES worker_profiles (id),
+    FOREIGN KEY (service_id) REFERENCES services (id) ON DELETE SET NULL,
+    INDEX idx_booking_customer (customer_id, status),
+    INDEX idx_booking_worker (
+        worker_id,
+        scheduled_at,
+        status
+    )
+) ENGINE = InnoDB;
