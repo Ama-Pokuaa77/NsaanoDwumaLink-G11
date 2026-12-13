@@ -5,4 +5,4 @@ define('DB_PORT', '3307');
 define('DB_NAME', 'nsaano_dwuma_link');
 define('DB_USER', 'root');
 define('DB_PASS', '');
-define('BASE_URL', '/NsaanoDwumaLink-Group11/integrated');
+define('BASE_URL', '/NsaanoDwumaLink-G11');

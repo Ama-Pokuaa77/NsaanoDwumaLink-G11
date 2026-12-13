@@ -1,5 +1,5 @@
 <?php
-// get panel layout
+require_once __DIR__ . '/includes/layout.php';
 require_login();
 $u = current_user();
 $workerId = (int)($_GET['worker'] ?? 0);

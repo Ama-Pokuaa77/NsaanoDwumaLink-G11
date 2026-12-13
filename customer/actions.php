@@ -1,7 +1,7 @@
 <!-- Assuming customer and worker both have dashboards -->
 
 <?php
-// include auth logic
+require_once __DIR__ . '/../includes/auth.php';
 
 require_role('customer');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
